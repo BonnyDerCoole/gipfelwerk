@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f3a2c" />
+    <meta name="description" content="GIPFELWERK – 3D Ski- und Kartbahn-Builder im Browser: eigene Pisten und Kartbahnen bauen und in 1. Person oder Aussenansicht fahren." />
+    <title>GIPFELWERK – Ski- und Kartbahn-Builder</title>
+    <script type="module" crossorigin src="./assets/index-MMVl3l4n.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dm4dTSs4.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="3D-Spielwelt"></canvas>
+
+      <div id="loading">
+        <div class="loading-card">
+          <svg class="crest crest-loading" viewBox="0 0 96 96" aria-hidden="true">
+            <circle cx="48" cy="48" r="44" fill="#0f3a2c" stroke="#ffc93c" stroke-width="4"/>
+            <path d="M12 68 36 30l10 15 8-11 30 34z" fill="#f7fbff"/>
+            <path d="M36 30 46 45l-6 6-7-7z" fill="#7fd3f2"/>
+            <path d="M54 34 64 48l-8 5-6-9z" fill="#7fd3f2"/>
+            <path d="M12 68h72v6H12z" fill="#e04b32"/>
+            <circle cx="68" cy="24" r="7" fill="#ffc93c"/>
+          </svg>
+          <div class="logo-kicker">3D SKI- &amp; KARTBAHN-BUILDER</div>
+          <div class="loading-logo">GIPFELWERK</div>
+          <p id="loading-text">Der Berg wird vorbereitet …</p>
+        </div>
+      </div>
+
+      <!-- Hauptmenü -->
+      <div id="menu" class="screen hidden" data-testid="menu">
+        <div class="menu-scenery" aria-hidden="true">
+          <svg viewBox="0 0 1440 420" preserveAspectRatio="none">
+            <path d="M0 300 150 190l70 60 120-130 100 120 90-70 130 120 110-90 120 100 90-60 140 120 110-80 110 90v150H0z" fill="#0c2f24" opacity=".55"/>
+            <path d="M0 360 180 270l90 50 150-110 90 80 140-60 120 90 130-70 120 80 130-50 110 70 80-40v110H0z" fill="#09251d" opacity=".75"/>
+            <path d="M150 190l38 34-20 8-22-20-18 16-16-8zm120-130 34 40-22 10-18-22-20 18-14-10zm310 50 32 28-18 8-18-16-16 12-12-8zm240 20 30 30-18 6-16-16-14 12-12-8z" fill="#dff2ff" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="menu-left">
+          <div class="logo-block">
+            <div class="logo-row">
+              <svg class="crest" viewBox="0 0 96 96" aria-hidden="true">
+                <circle cx="48" cy="48" r="44" fill="#0f3a2c" stroke="#ffc93c" stroke-width="4"/>
+                <path d="M12 68 36 30l10 15 8-11 30 34z" fill="#f7fbff"/>
+                <path d="M36 30 46 45l-6 6-7-7z" fill="#7fd3f2"/>
+                <path d="M54 34 64 48l-8 5-6-9z" fill="#7fd3f2"/>
+                <path d="M12 68h72v6H12z" fill="#e04b32"/>
+                <circle cx="68" cy="24" r="7" fill="#ffc93c"/>
+              </svg>
+              <div>
+                <div class="logo-kicker">3D SKI- &amp; KARTBAHN-BUILDER</div>
+                <h1 class="logo">GIPFEL<span>WERK</span></h1>
+              </div>
+            </div>
+            <p class="logo-sub">Baue deinen Berg. Fahr deine Linie.</p>
+            <div class="logo-tags" aria-hidden="true">
+              <span>Pisten ziehen</span><span>Kartbahnen</span><span>4 Gebiete</span><span>Mods</span>
+            </div>
+          </div>
+          <div class="menu-actions">
+            <button id="btn-continue" class="btn btn-primary btn-big hidden" data-testid="btn-continue">
+              ▶ Weiterspielen <small id="continue-info"></small>
+            </button>
+            <button id="btn-new-world" class="btn btn-primary btn-big btn-hero" data-testid="btn-new-world">
+              <span class="btn-hero-main">+ Neue Welt starten</span><small>Gebiet: <span id="new-area-name">Alpen-Gipfel</span></small>
+            </button>
+            <div class="menu-grid">
+              <button id="btn-areas" class="btn" data-testid="btn-areas"><span class="mi" aria-hidden="true">🗺️</span> Ort wählen</button>
+              <button id="btn-saves" class="btn" data-testid="btn-saves"><span class="mi" aria-hidden="true">💾</span> Spielstände</button>
+              <button id="btn-mods" class="btn" data-testid="btn-mods"><span class="mi" aria-hidden="true">🧩</span> Mods <span id="mod-count-badge" class="badge">0</span></button>
+              <button id="btn-settings" class="btn" data-testid="btn-settings"><span class="mi" aria-hidden="true">⚙️</span> Einstellungen</button>
+            </div>
+          </div>
+          <div class="menu-foot">
+            <span id="autosave-note">Noch kein Autosave</span>
+            <span class="dot">·</span>
+            <button id="btn-menu-help" class="linklike" data-testid="btn-menu-help">Steuerung</button>
+            <span class="dot">·</span>
+            <span>Maus + Tastatur</span>
+          </div>
+        </div>
+        <div class="menu-areas panel" id="areas-panel">
+          <div class="areas-head">
+            <div>
+              <div class="areas-kicker">Wähle dein Revier</div>
+              <h2>Ort wählen</h2>
+            </div>
+            <span class="stamp">Gebiete</span>
+          </div>
+          <div id="areas-grid" class="areas-grid" data-testid="areas-grid"></div>
+          <p class="areas-hint">
+            Gebiet anklicken und dann starten. Eine neue Welt ersetzt den Autosave – benannte Spielstände bleiben erhalten.
+          </p>
+        </div>
+      </div>
+
+      <!-- HUD -->
+      <div id="hud" class="hidden">
+        <div class="hud-card hud-left">
+          <div class="hud-topline">
+            <span id="hud-mode" class="chip chip-red" data-testid="hud-mode">Fussmodus</span>
+            <span id="hud-area" class="hud-area" data-testid="hud-area">Alpen-Gipfel</span>
+          </div>
+          <div class="hud-route">
+            <span class="hud-label">Strecke</span>
+            <strong id="hud-route" data-testid="hud-route">–</strong>
+          </div>
+          <div class="hud-metrics">
+            <div class="metric metric-speed">
+              <span id="hud-speed" data-testid="hud-speed">0</span>
+              <small>km/h</small>
+              <i class="metric-gauge" aria-hidden="true"></i>
+            </div>
+            <div class="metric metric-time">
+              <span id="hud-timer" data-testid="hud-timer">00:00.00</span>
+              <small>Zeit</small>
+            </div>
+            <div class="metric metric-best">
+              <span id="hud-best" data-testid="hud-best">–</span>
+              <small>Bestzeit</small>
+            </div>
+          </div>
+          <div id="hud-stress" class="hud-stress hidden">
+            <span>Kante</span>
+            <div class="stress-bar"><i id="stress-fill"></i></div>
+          </div>
+        </div>
+
+        <div class="hud-topright">
+          <button id="btn-view" class="btn btn-small" data-testid="btn-view">👁 1. Person <kbd>V</kbd></button>
+          <button id="btn-pause" class="btn btn-small" data-testid="btn-pause">⏸ Pause <kbd>Esc</kbd></button>
+        </div>
+
+        <div id="mod-bar" class="hidden" data-testid="mod-bar"></div>
+
+        <div id="minimap-card" class="hud-card">
+          <div class="minimap-head">
+            <span class="mm-title">Lageplan</span>
+            <span id="minimap-area" class="mm-area">–</span>
+          </div>
+          <div class="minimap-frame">
+            <canvas id="minimap" width="440" height="440" data-testid="minimap"></canvas>
+          </div>
+          <div class="minimap-foot">
+            <span>Übersichtskarte</span>
+            <span id="autosave-dot">● Auto</span>
+          </div>
+        </div>
+
+        <div id="ride-bar" class="hud-card ride-bar">
+          <label for="route-select">Strecke</label>
+          <select id="route-select" data-testid="route-select"></select>
+          <button id="btn-ride" class="btn btn-primary" data-testid="btn-ride">⛷ Abfahrt starten <kbd>F</kbd></button>
+          <button id="btn-ride-stop" class="btn btn-danger hidden" data-testid="btn-ride-stop">■ Fahrt beenden <kbd>X</kbd></button>
+        </div>
+
+        <div id="hud-hints" class="hints" data-testid="hud-hints"></div>
+        <div id="lock-hint" class="lock-hint hidden">Maus bewegen zum Umsehen · Klick ins Bild für Maussteuerung</div>
+        <div id="ride-banner" class="ride-banner hidden" data-testid="ride-banner"></div>
+
+        <div id="ride-result" class="result-card panel hidden" data-testid="ride-result">
+          <div class="result-kicker" id="result-kicker">Ziel erreicht!</div>
+          <div class="result-time" id="result-time" data-testid="result-time">00:00.00</div>
+          <div class="result-best" id="result-best">Bestzeit: –</div>
+          <div class="result-new hidden" id="result-new">★ Neue Bestzeit!</div>
+          <div class="result-actions">
+            <button id="btn-result-again" class="btn btn-primary" data-testid="btn-result-again">↻ Nochmal <kbd>T</kbd></button>
+            <button id="btn-result-next" class="btn" data-testid="btn-result-next">Weiter <kbd>X</kbd></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Baumodus -->
+      <div id="build-panel" class="panel hidden" data-testid="build-panel">
+        <div class="panel-head">
+          <h2><span class="ph-icon" aria-hidden="true">🔨</span> Baumodus</h2>
+          <button id="btn-build-close" class="btn btn-small" data-testid="btn-build-close">Fertig <kbd>B</kbd></button>
+        </div>
+        <div class="build-scroll">
+          <section class="build-section">
+            <h3><span class="sec-no">1</span> Strecke ziehen</h3>
+            <div class="row-2">
+              <button id="btn-route-ski" class="btn tool-btn" data-build-route="ski" data-testid="route-ski">⛷ Skipiste</button>
+              <button id="btn-route-kart" class="btn tool-btn" data-build-route="kart" data-testid="route-kart">🏎 Kartbahn</button>
+            </div>
+            <label class="field">
+              <span>Breite <b id="build-width-val">9 m</b></span>
+              <input type="range" id="build-width" min="5" max="20" step="1" value="9" data-testid="build-width" />
+            </label>
+            <label class="field">
+              <span>Belag</span>
+              <select id="build-style" data-testid="build-style"></select>
+            </label>
+            <p class="hint" id="build-route-hint">Klicke Punkte auf den Schnee. Enter macht die Strecke fertig.</p>
+          </section>
+
+          <section class="build-section">
+            <h3><span class="sec-no">2</span> Objekte setzen</h3>
+            <div id="object-palette" class="obj-grid"></div>
+          </section>
+
+          <section class="build-section">
+            <h3><span class="sec-no">3</span> Werkzeuge</h3>
+            <div class="tool-grid">
+              <button id="btn-tool-select" class="btn tool-btn" data-tool="select" data-testid="tool-select">🖱 Auswählen</button>
+              <button id="btn-tool-delete" class="btn tool-btn" data-tool="delete" data-testid="tool-delete">🧹 Entfernen</button>
+              <button id="btn-rotate-left" class="btn tool-btn" data-testid="rotate-left">↺ Drehen</button>
+              <button id="btn-rotate-right" class="btn tool-btn" data-testid="rotate-right">↻ Drehen</button>
+              <button id="btn-undo" class="btn tool-btn" data-testid="undo">↩ Rückgängig</button>
+              <button id="btn-redo" class="btn tool-btn" data-testid="redo">↪ Wiederholen</button>
+              <button id="btn-clear" class="btn btn-danger tool-btn wide" data-testid="clear-all">🗑 Alles löschen</button>
+            </div>
+            <p class="hint">Rechtsklick + Ziehen dreht die Kamera. Mausrad zoomt. WASD verschiebt die Kamera.</p>
+          </section>
+        </div>
+      </div>
+
+      <div id="inspector" class="panel hidden" data-testid="inspector"></div>
+
+      <div id="overlay-root"></div>
+      <div id="toast-stack" data-testid="toast-stack"></div>
+      <input type="file" id="import-file" accept=".json,application/json" hidden data-testid="import-file" />
+    </div>
+  </body>
+</html>

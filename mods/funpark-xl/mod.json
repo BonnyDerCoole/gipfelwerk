@@ -1,0 +1,59 @@
+{
+  "id": "funpark-xl",
+  "name": "Funpark XL",
+  "version": "1.1.0",
+  "author": "GIPFELWERK-Team",
+  "description": "Bringt Farbe auf den Berg: Riesenreifen, Zuckerstange und Schneemann als neue Objekte, ein Glitzer-Belag, flinkere Ski und eine Konfetti-Maschine mit Schalter.",
+  "entry": "main.js",
+  "defaultEnabled": true,
+  "objects": [
+    {
+      "id": "riesenreifen",
+      "name": "Riesenreifen",
+      "icon": "⭕",
+      "shape": "torus",
+      "color": "#e94f37",
+      "size": [3.4, 3.4, 1.0],
+      "height": 2.6,
+      "radius": 1.6,
+      "collide": true
+    },
+    {
+      "id": "zuckerstange",
+      "name": "Zuckerstange",
+      "icon": "🍭",
+      "shape": "candy",
+      "color": "#e94f37",
+      "size": [2.0, 3.6, 2.0],
+      "height": 4.1,
+      "radius": 0.5,
+      "collide": true
+    },
+    {
+      "id": "schneemann",
+      "name": "Schneemann",
+      "icon": "⛄",
+      "shape": "snowman",
+      "color": "#e94f37",
+      "size": [2.2, 2.9, 2.2],
+      "height": 2.8,
+      "radius": 0.85,
+      "collide": true
+    }
+  ],
+  "pisteProps": [
+    {
+      "id": "glitzerschnee",
+      "name": "Glitzerschnee",
+      "kind": "ski",
+      "color": "#fff8e7",
+      "accent": "#ffb703",
+      "accent2": "#ff5d8f",
+      "grip": 1.14,
+      "speed": 1.05
+    }
+  ],
+  "ride": {
+    "ski": { "turn": 1.12, "jump": 1.18 }
+  }
+}

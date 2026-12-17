@@ -1,0 +1,240 @@
+{
+  "mods": [
+    {
+      "folder": "funpark-xl",
+      "manifest": {
+        "id": "funpark-xl",
+        "name": "Funpark XL",
+        "version": "1.1.0",
+        "author": "GIPFELWERK-Team",
+        "description": "Bringt Farbe auf den Berg: Riesenreifen, Zuckerstange und Schneemann als neue Objekte, ein Glitzer-Belag, flinkere Ski und eine Konfetti-Maschine mit Schalter.",
+        "entry": "main.js",
+        "defaultEnabled": true,
+        "objects": [
+          {
+            "id": "riesenreifen",
+            "name": "Riesenreifen",
+            "icon": "⭕",
+            "shape": "torus",
+            "color": "#e94f37",
+            "size": [
+              3.4,
+              3.4,
+              1
+            ],
+            "height": 2.6,
+            "radius": 1.6,
+            "collide": true
+          },
+          {
+            "id": "zuckerstange",
+            "name": "Zuckerstange",
+            "icon": "🍭",
+            "shape": "candy",
+            "color": "#e94f37",
+            "size": [
+              2,
+              3.6,
+              2
+            ],
+            "height": 4.1,
+            "radius": 0.5,
+            "collide": true
+          },
+          {
+            "id": "schneemann",
+            "name": "Schneemann",
+            "icon": "⛄",
+            "shape": "snowman",
+            "color": "#e94f37",
+            "size": [
+              2.2,
+              2.9,
+              2.2
+            ],
+            "height": 2.8,
+            "radius": 0.85,
+            "collide": true
+          }
+        ],
+        "pisteProps": [
+          {
+            "id": "glitzerschnee",
+            "name": "Glitzerschnee",
+            "kind": "ski",
+            "color": "#fff8e7",
+            "accent": "#ffb703",
+            "accent2": "#ff5d8f",
+            "grip": 1.14,
+            "speed": 1.05
+          }
+        ],
+        "ride": {
+          "ski": {
+            "turn": 1.12,
+            "jump": 1.18
+          }
+        }
+      },
+      "error": null
+    },
+    {
+      "folder": "polarkreis",
+      "manifest": {
+        "id": "polarkreis",
+        "name": "Polarkreis",
+        "version": "1.0.0",
+        "author": "GIPFELWERK-Team",
+        "description": "Ein fünftes Gebiet: verschneite Küste unter Sternenhimmel und Polarlicht. Dazu Iglu und Eiskristall als Objekte, der Belag Gletscherblau, schnellere Ski und ein Schalter für doppeltes Polarlicht.",
+        "entry": "main.js",
+        "defaultEnabled": true,
+        "objects": [
+          {
+            "id": "iglu",
+            "name": "Iglu",
+            "icon": "🧊",
+            "shape": "igloo",
+            "color": "#eaf6ff",
+            "size": [
+              3.4,
+              2.6,
+              3.4
+            ],
+            "height": 2.7,
+            "radius": 1.9,
+            "collide": true
+          },
+          {
+            "id": "eiskristall",
+            "name": "Eiskristall",
+            "icon": "💎",
+            "shape": "crystal",
+            "color": "#5ac8ff",
+            "size": [
+              1.8,
+              3.4,
+              1.8
+            ],
+            "height": 3.4,
+            "radius": 0.8,
+            "collide": true
+          }
+        ],
+        "areas": [
+          {
+            "id": "polarkreis",
+            "name": "Polarkreis",
+            "subtitle": "Verschneite Küste unter Sternen und grünem Polarlicht.",
+            "difficulty": "Mittel",
+            "icon": "🧭",
+            "seed": 7744,
+            "base": 8,
+            "amp": 14,
+            "freq": 0.011,
+            "peaks": [
+              {
+                "x": -82,
+                "z": -48,
+                "h": 68,
+                "r": 52
+              },
+              {
+                "x": 66,
+                "z": 62,
+                "h": 58,
+                "r": 54
+              },
+              {
+                "x": -10,
+                "z": 118,
+                "h": 42,
+                "r": 44
+              }
+            ],
+            "snowLine": 26,
+            "rockSlope": 0.44,
+            "rockBias": 0.04,
+            "grassLine": -999,
+            "water": true,
+            "edge": {
+              "inner": 0.72,
+              "outer": 1.02,
+              "height": -16
+            },
+            "spawn": {
+              "x": 10,
+              "z": 26
+            },
+            "backdrop": {
+              "count": 9,
+              "minR": 430,
+              "maxR": 640,
+              "minH": 100,
+              "maxH": 200
+            },
+            "palette": {
+              "snowLight": "#e9f6ff",
+              "snowMid": "#b6d9f2",
+              "snowShadow": "#6a95c9",
+              "rock": "#3c4f6b",
+              "rockDark": "#212c46",
+              "tree": "#0f3d40",
+              "treeLight": "#1a605c",
+              "treeSnow": "#cde7ff",
+              "water": "#10416a",
+              "waterDeep": "#051b36",
+              "lamp": "#ffd27a",
+              "accent": "#5ce0b0"
+            },
+            "sky": {
+              "top": "#081735",
+              "horizon": "#2a5b86",
+              "bottom": "#0d1d38",
+              "sunColor": "#ffe4bd",
+              "sunDir": [
+                -0.5,
+                0.34,
+                0.4
+              ],
+              "sunIntensity": 1,
+              "hemiSky": "#6d95d4",
+              "hemiGround": "#223250",
+              "hemiIntensity": 1.05,
+              "fog": "#183456",
+              "fogNear": 60,
+              "fogFar": 580,
+              "stars": 1,
+              "aurora": 1,
+              "particles": "snow",
+              "particleAmount": 0.75,
+              "lanternLights": true,
+              "lanternIntensity": 24
+            }
+          }
+        ],
+        "pisteProps": [
+          {
+            "id": "gletscherblau",
+            "name": "Gletscherblau",
+            "kind": "ski",
+            "color": "#cdeeff",
+            "accent": "#2f7fd8",
+            "accent2": "#e9fbff",
+            "grip": 1.12,
+            "speed": 1.06
+          }
+        ],
+        "ride": {
+          "ski": {
+            "maxSpeed": 1.06,
+            "jump": 1.05
+          },
+          "kart": {
+            "grip": 1.08
+          }
+        }
+      },
+      "error": null
+    }
+  ]
+}
